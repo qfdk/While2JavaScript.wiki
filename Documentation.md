@@ -23,7 +23,7 @@ En 2012, l'ensemble des navigateurs web modernes disposent d'un ramasse-miettes 
 ### Délivrables
 1. Pretty Printer
 2. Table des symboles
-3. ?
+3. Code 3@
 
 ## Spécification : Traduction de while en javascript
 Pas d'erreur à la l'exécution implique que toutes les variables doivent être initialisés. Nous nous arrogeons à ce qu'il n'y ait pas d'erreur à l’exécution.
