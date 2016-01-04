@@ -26,7 +26,7 @@ En 2012, l'ensemble des navigateurs web modernes disposent d'un ramasse-miettes 
 3. Code 3@
 
 ## Spécification : Traduction de while en javascript
-Pas d'erreur à la l'exécution implique que toutes les variables doivent être initialisés. Nous nous arrogeons à ce qu'il n'y ait pas d'erreur à l’exécution.
+Pas d'erreur à la l'exécution implique que toutes les variables doivent être initialisés. Nous nous arrangeons à ce qu'il n'y ait pas d'erreur à l’exécution.
 
 ### Variable non initialisé :
 La valeur par défaut en while est nil ===> undefined
@@ -71,7 +71,7 @@ if  (traduction(E)!= nil)
 Sa traduction donne :
 
 ``` javascript
-While (E!= nil)
+while (E!= nil)
 {
     traduction(C)
 }
@@ -80,18 +80,35 @@ While (E!= nil)
 Sa traduction donne :
 
 ``` JavaScript
-Var cpt = value(E) // value retourne le nombre de noeud sur la branche droite
-for(var i = 0;i<cpt;i++)
+// Cette instruction est lancée par appel de fonction : function_for(E,cpt)
+cpt = value(E) // value retourne le nombre de noeud sur la branche droite
+for(var i = 0;i < cpt;i ++)
 {
     traduction(C);
 }
 ```
 ### 7. foreach X in E do C od
-
 ``` JavaScript
 for (let X of E)
 {
 	traduction(C);
+}
+
+function function_foreach (X,E)
+{
+    X=value(E);
+    if(tl(X)!=nil)
+    {
+        function_foreach(X,tl(X))
+    }
+    if(hd(X)!=nil)
+    {
+        function_foreach(X,hd(X))
+    }
+    if((tl(X)==nil)&&(hd(X)==nil))
+    {
+        traduction(X);
+    }
 }
 ```
 
@@ -101,7 +118,7 @@ Les Vi et les Ei designeront les traductions des noms de variable données par l
 
 ```JavaScript
 var tampon = new Array();
-for(int i=1;i<=n;i++)
+for (int i=1;i<=n;i++)
 {
 	tampon.push(Ei)
 }
@@ -125,22 +142,16 @@ for(int i=0;i<m;i++)
 
 ```
 ### 10. for X do X
-X designera la traduction du nom de varible X comme le defini la table des variables.
+X désignera la traduction du nom de variable X comme le définit la table des variables.
 
 ``` JavaScript
-var save = X;
-var last;
-while(X!=nil)
-{
-	fin = tl(X);
-}
-fin = Y;
+ to do
 ```
 
 ### 11. X := (cons a b)
 
 ``` JavaScript
- // Un construction que nous allons definir
+ // Un construction que nous allons définir
 X = new BinTree(a,b)
 ```
 ## Code 3@ - Machine
