@@ -80,8 +80,9 @@ while (E!= nil)
 Sa traduction donne :
 
 ``` JavaScript
-int cpt0 = LibWh.nbNoeuds(v1);
+int cpt0 = LibWh.nbNoeuds(E);
 for (var i0 = 0; i0 < cpt0; i0++){
+    traduction(C)
 }
 ```
 ### 7. foreach X in E do C od
