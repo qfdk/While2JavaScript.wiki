@@ -80,7 +80,7 @@ while (E!= nil)
 Sa traduction donne :
 
 ``` JavaScript
-int cpt0 = LibWh.nbNoeuds(E);
+int cpt0 = LibWh2JS.countRight(E);
 for (var i0 = 0; i0 < cpt0; i0++){
     traduction(C)
 }
@@ -136,11 +136,14 @@ for(int i=0;i<m;i++)
 }
 
 ```
-### 10. for X do X
+### 10. for X do X := E od
 X désignera la traduction du nom de variable X comme le définit la table des variables.
 
 ``` JavaScript
- to do
+X'=LibWh2JS.clone(X);
+feuilleHd=LibWh.getFeuilleHd(X);
+hd(feuilleHd)= new Tree(X');
+
 ```
 
 ### 11. X := (cons a b)
